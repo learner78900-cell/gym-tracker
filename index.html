@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#18211f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Mohit Lifts">
+<title>Mohit Lifts — Workout Tracker</title>
+<style>
+:root{--bg:#f4f5f1;--panel:#fff;--ink:#18211f;--muted:#66716c;--line:#dfe4df;--accent:#285d4e;--accent2:#dcece4;--warn:#8b5e27;--shadow:0 5px 22px rgba(20,35,28,.06)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.45;padding-bottom:calc(88px + env(safe-area-inset-bottom))}
+button,input,select,textarea{font:inherit}button{cursor:pointer}
+header{padding:calc(16px + env(safe-area-inset-top)) 18px 18px;background:var(--ink);color:#fff}
+.topline{display:flex;align-items:center;justify-content:space-between;gap:12px}.eyebrow{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#b9cbc2;font-weight:700}
+h1{font-size:27px;line-height:1.1;margin:5px 0 8px;letter-spacing:-.04em}.subtitle{font-size:13px;color:#d0dad5;margin:0}
+.header-actions{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+.btn{border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink);padding:10px 12px;font-weight:650;font-size:13px}
+.btn.primary{background:var(--accent);color:white;border-color:var(--accent)}.btn.dark{background:#2b3934;color:#fff;border-color:#52615a}.btn.small{padding:7px 9px;font-size:12px;border-radius:9px}
+main{max-width:760px;margin:0 auto;padding:16px 14px 28px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:var(--shadow);margin-bottom:14px}
+.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
+h2{font-size:18px;letter-spacing:-.025em;margin:0}h3{font-size:15px;margin:0}.muted{color:var(--muted)}.tiny{font-size:12px}.smalltext{font-size:13px}
+.stat-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.stat{background:#f7f9f6;border:1px solid var(--line);border-radius:13px;padding:11px}.stat .num{font-size:22px;font-weight:800;letter-spacing:-.04em}.stat .label{font-size:11px;color:var(--muted);margin-top:3px}
+.datebar{display:flex;gap:8px;align-items:center;margin-bottom:12px}.datebar input{min-width:0;flex:1;border:1px solid var(--line);border-radius:11px;padding:10px;background:white;color:var(--ink)}
+.workout-title{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}.workout-title h2{font-size:22px}.pill{display:inline-flex;align-items:center;border-radius:999px;padding:5px 9px;background:var(--accent2);color:var(--accent);font-size:11px;font-weight:750;white-space:nowrap}
+.progress-track{height:7px;background:#e8ece8;border-radius:99px;overflow:hidden;margin:12px 0 5px}.progress-fill{height:100%;background:var(--accent);width:0;transition:width .2s}
+.exercise{border:1px solid var(--line);border-radius:14px;padding:13px;margin-top:10px}.exercise.done{border-color:#a8cdb9;background:#f8fcf9}.exercise-top{display:flex;align-items:flex-start;gap:10px}.check{width:23px;height:23px;accent-color:var(--accent);flex-shrink:0;margin-top:1px}.exercise-main{flex:1;min-width:0}.exercise-name{font-weight:750;font-size:15px}.prescription{font-size:12px;color:var(--muted);margin-top:3px}.exercise-notes{font-size:12px;color:#65716b;margin:8px 0 10px}
+.log-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.field label{display:block;font-size:11px;font-weight:700;color:var(--muted);margin-bottom:4px}.field input,.field select{width:100%;border:1px solid var(--line);border-radius:9px;padding:9px 8px;background:#fff;color:var(--ink);min-width:0}.field input:focus,.field select:focus,textarea:focus{outline:2px solid #9ac8b1;outline-offset:1px}
+.set-logs{margin-top:10px;border-top:1px solid var(--line);padding-top:10px}.set-logs-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:7px}.set-row{display:grid;grid-template-columns:34px 1fr 1fr 1fr;gap:6px;align-items:center;margin-top:6px}.set-row .setno{font-size:12px;color:var(--muted);font-weight:700}.set-row input{width:100%;min-width:0;border:1px solid var(--line);border-radius:8px;padding:8px 6px;font-size:13px}
+.notes-area{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px;resize:vertical;min-height:68px;background:white;color:var(--ink)}
+.nav{position:fixed;bottom:0;left:0;right:0;z-index:10;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:rgba(255,255,255,.94);backdrop-filter:blur(16px);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.nav button{border:0;background:transparent;color:var(--muted);padding:7px 3px;border-radius:10px;font-size:11px;font-weight:700}.nav button.active{background:var(--accent2);color:var(--accent)}.nav .ico{font-size:18px;display:block;margin-bottom:2px}
+.hidden{display:none!important}.day-list{display:grid;gap:8px}.day-item{width:100%;display:flex;align-items:center;gap:11px;text-align:left;border:1px solid var(--line);border-radius:12px;background:#fff;padding:12px}.day-item.selected{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}.day-date{width:47px;flex-shrink:0;text-align:center;border-radius:10px;background:#f0f3ef;padding:7px 3px}.day-date strong{font-size:18px;display:block;line-height:1.1}.day-date span{font-size:10px;color:var(--muted);text-transform:uppercase}.day-info{flex:1;min-width:0}.day-info strong{display:block;font-size:14px}.day-info span{font-size:12px;color:var(--muted)}.day-status{font-size:12px;color:var(--accent);font-weight:750}
+.chart-wrap{height:230px;position:relative}.chart-wrap canvas{width:100%;height:100%;display:block}.chart-legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted)}.legend-dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--accent);margin-right:5px}.records-list{display:grid;gap:8px}.record{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding:9px 0;font-size:13px}.record:last-child{border-bottom:0}
+.callout{border-radius:12px;background:#f8f2e8;border:1px solid #eadcc7;padding:12px;font-size:12px;color:#674c2b}
+.empty{text-align:center;padding:24px 10px;color:var(--muted);font-size:13px}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(86px + env(safe-area-inset-bottom));background:#18211f;color:white;padding:10px 15px;border-radius:999px;font-size:12px;z-index:30;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:opacity .2s}.toast.show{opacity:1}
+details summary{font-weight:700;cursor:pointer;padding:6px 0}details p,details li{font-size:13px;color:var(--muted)}
+@media(min-width:600px){main{padding:22px 20px}.exercise{padding:15px}.nav{left:50%;right:auto;transform:translateX(-50%);width:min(100%,760px);border-left:1px solid var(--line);border-right:1px solid var(--line);border-radius:16px 16px 0 0}.stat .num{font-size:26px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="topline"><div class="eyebrow">Personal training log · Oct—Dec 2026</div><div class="eyebrow">v1.0</div></div>
+  <h1>Mohit Lifts</h1>
+  <p class="subtitle">Train with intent. Log every set. Build over time.</p>
+  <div class="header-actions">
+    <button class="btn dark" id="todayBtn">Today’s workout</button>
+    <button class="btn dark" id="exportBtn">Export backup</button>
+  </div>
+</header>
+<main>
+  <section id="homeView">
+    <div class="panel">
+      <div class="section-head"><h2>Training overview</h2><span class="pill" id="rangePill">29 Oct – 31 Dec</span></div>
+      <div class="stat-grid">
+        <div class="stat"><div class="num" id="statSessions">0</div><div class="label">Sessions completed</div></div>
+        <div class="stat"><div class="num" id="statExercises">0</div><div class="label">Exercises checked off</div></div>
+        <div class="stat"><div class="num" id="statLogs">0</div><div class="label">Logged sets</div></div>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="section-head"><h2 id="homeWorkoutHeading">Today’s workout</h2><button class="btn small" id="openCalendarBtn">All dates</button></div>
+      <div class="datebar"><button class="btn" id="prevDay">‹</button><input type="date" id="selectedDate"><button class="btn" id="nextDay">›</button></div>
+      <div id="workoutMount"></div>
+    </div>
+    <div class="panel">
+      <div class="section-head"><h2>Recent activity</h2><span class="tiny muted">Latest logged days</span></div>
+      <div id="recentActivity" class="records-list"></div>
+    </div>
+    <div class="panel">
+      <div class="section-head"><h2>Training notes</h2></div>
+      <textarea id="dayNotes" class="notes-area" placeholder="Energy, sleep, technique cues, anything to remember…"></textarea>
+      <p class="tiny muted">Notes are saved for the selected date on this device.</p>
+    </div>
+  </section>
+
+  <section id="calendarView" class="hidden">
+    <div class="panel">
+      <div class="section-head"><h2>Workout calendar</h2><span class="tiny muted">29 Oct – 31 Dec 2026</span></div>
+      <div class="datebar"><select id="monthFilter" aria-label="Filter month" style="flex:1;border:1px solid var(--line);border-radius:11px;padding:10px;background:white"><option value="2026-10">October 2026</option><option value="2026-11">November 2026</option><option value="2026-12">December 2026</option></select><select id="typeFilter" aria-label="Filter workout" style="flex:1;border:1px solid var(--line);border-radius:11px;padding:10px;background:white"><option value="all">All days</option><option>Pull 1</option><option>Push 1</option><option>Legs 1 + Abs</option><option>Pull 2</option><option>Legs 2 + Abs</option><option>Push 2</option><option>Rest</option></select></div>
+      <div class="day-list" id="calendarList"></div>
+    </div>
+  </section>
+
+  <section id="progressView" class="hidden">
+    <div class="panel">
+      <div class="section-head"><h2>Progress over time</h2><span class="pill">Your logs</span></div>
+      <p class="tiny muted">Charts use the heaviest weight you logged for each exercise on each date. They only show logged values—no data is invented.</p>
+      <div class="field" style="margin:12px 0"><label for="exerciseSelect">Choose exercise</label><select id="exerciseSelect"></select></div>
+      <div class="chart-wrap"><canvas id="progressChart"></canvas></div>
+      <div class="chart-legend"><span><i class="legend-dot"></i>Top logged weight</span></div>
+      <div id="progressSummary" class="records-list" style="margin-top:12px"></div>
+    </div>
+    <div class="panel">
+      <div class="section-head"><h2>Personal records</h2></div>
+      <div id="recordsMount" class="records-list"></div>
+    </div>
+  </section>
+
+  <section id="settingsView" class="hidden">
+    <div class="panel">
+      <div class="section-head"><h2>Data & settings</h2></div>
+      <p class="smalltext muted">Your workout data is stored in this browser on this device. It is not sent to a server by this file. Export a backup regularly.</p>
+      <div class="header-actions">
+        <button class="btn" id="chooseFolderBtn">Choose backup folder</button>
+        <button class="btn primary" id="exportBtn2">Save JSON backup</button>
+        <label class="btn" for="importFile">Import backup</label><input type="file" id="importFile" accept=".json,application/json" class="hidden">
+        <button class="btn" id="csvBtn">Export workout log CSV</button>
+      </div>
+      <p id="backupFolderStatus" class="tiny muted" style="margin-top:10px">No folder selected. Choose a folder where supported, or save the downloaded backup into Files on iPhone.</p>
+      <div class="callout" style="margin-top:12px"><strong>Recommended organisation:</strong> Keep one main folder named <code>Mohit Lifts Backups</code>, with a separate subfolder for each month (for example <code>Oct-2026</code>, <code>Nov-2026</code>). Each backup inside a month folder gets a date-and-time filename. This keeps monthly history tidy without creating too many top-level folders.</div>
+      <div class="callout" style="margin-top:14px"><strong>Important:</strong> clearing Safari website data, using a different browser, or opening the HTML in a different app may make existing logs unavailable. Export a backup before changing phones or clearing data.</div>
+    </div>
+    <div class="panel">
+      <div class="section-head"><h2>How to use on iPhone</h2></div>
+      <ol class="smalltext">
+        <li>Save this HTML file to the Files app.</li>
+        <li>For reliable Home Screen use, open the file from a local/offline HTML viewer that uses the same persistent browser storage, or host the same file on a private static website and open it in Safari.</li>
+        <li>In Safari, tap Share → Add to Home Screen when available.</li>
+        <li>Open the tracker from that same Home Screen icon each time; browser storage can differ between apps and contexts.</li>
+        <li>Use Export backup after each week. Keep the JSON file in Files or iCloud Drive.</li>
+      </ol>
+      <p class="tiny muted">This is a single-file offline tracker, not a cloud-syncing app. iOS may restrict Add to Home Screen for file:// pages; if so, use a static HTTPS host to install it as a Home Screen web app. The app itself makes no network requests.</p>
+    </div>
+    <div class="panel">
+      <div class="section-head"><h2>Training reminders</h2></div>
+      <ul class="smalltext">
+        <li>Warm-up sets are additional and don't count as working sets.</li>
+        <li>Most working sets: finish with around 2–3 reps in reserve; use clean technique.</li>
+        <li>Increase weight only when all prescribed sets reach the top of the rep range with good form.</li>
+        <li>Because you've reported loose/watery stools after most meals for several weeks, prioritize medical assessment and hydration; pause strenuous training if dehydrated or unwell. Don't force a calorie surplus or supplements while symptomatic.</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <div class="section-head"><h2>Reset local data</h2></div>
+      <p class="tiny muted">This permanently removes the logs saved in this browser. Export first.</p>
+      <button class="btn" id="clearBtn" style="color:#a32d24;border-color:#e6b9b5">Delete all workout logs</button>
+    </div>
+  </section>
+</main>
+<nav class="nav" aria-label="Main navigation">
+  <button class="active" data-view="homeView"><span class="ico">▦</span>Today</button>
+  <button data-view="calendarView"><span class="ico">▤</span>Calendar</button>
+  <button data-view="progressView"><span class="ico">↗</span>Progress</button>
+  <button data-view="settingsView"><span class="ico">⚙</span>Settings</button>
+</nav>
+<div class="toast" id="toast" role="status"></div>
+<script>
+// Schedule: Mon-Pull, Tue-Legs+ABS, Wed-Push, Thu-Pull, Fri-Legs+ABS, Sat-Push, Sun-Rest
+const APP_DATA = {"plan": {"Pull 1": [{"name": "Deadlift", "sets": 3, "reps": "4–6", "rest": "2–3 min", "notes": "Use a manageable load and stop well before technique deteriorates. If technique is not established, use supervised practice or a lighter hinge variation."}, {"name": "Lat pulldown", "sets": 3, "reps": "8–12", "rest": "90–120 sec", "notes": "Pull toward upper chest without swinging."}, {"name": "Seated cable row", "sets": 3, "reps": "8–12", "rest": "90–120 sec", "notes": "Keep torso stable; pull elbows back."}, {"name": "Reverse pec deck", "sets": 3, "reps": "12–15", "rest": "60–90 sec", "notes": "Focus on rear delts; avoid turning it into a row."}, {"name": "Face pulls", "sets": 3, "reps": "12–20", "rest": "60–90 sec", "notes": "Pull rope toward eye level with controlled movement — shoulder pulling movement"}, {"name": "Standing dumbbell or EZ-bar curl", "sets": 3, "reps": "8–12", "rest": "60–90 sec", "notes": "Keep elbows stable and avoid swinging."}, {"name": "Hammer curls", "sets": 3, "reps": "10–15", "rest": "60–90 sec", "notes": "Keep wrists neutral."}, {"name": "Dumbbell shrugs (optional)", "sets": 3, "reps": "10–15", "rest": "60–90 sec", "notes": "Optional; deadlifts already train traps."}], "Push 1": [{"name": "Flat barbell bench press", "sets": 3, "reps": "5–8", "rest": "2–3 min", "notes": "Primary chest strength movement; use safeties or a spotter when needed."}, {"name": "Incline dumbbell press", "sets": 3, "reps": "8–12", "rest": "2 min", "notes": "Use a modest incline, around 20–30 degrees."}, {"name": "Pec deck fly", "sets": 3, "reps": "12–15", "rest": "60–90 sec", "notes": "Controlled stretch; don't force the shoulders back."}, {"name": "Seated dumbbell shoulder press", "sets": 3, "reps": "8–12", "rest": "2 min", "notes": "Shoulder pressing movement — primary overhead press for anterior/lateral delts"}, {"name": "Dumbbell or cable lateral raise", "sets": 3, "reps": "12–20", "rest": "60–90 sec", "notes": "Use a controlled load; avoid swinging — shoulder lateral raise for lateral delts"}, {"name": "Rope triceps pushdown", "sets": 3, "reps": "10–15", "rest": "60–90 sec", "notes": "Keep upper arms relatively still."}, {"name": "Single-arm overhead cable triceps extension", "sets": 3, "reps": "10–15 / arm", "rest": "60–90 sec", "notes": "Use controlled reps and a comfortable shoulder position."}], "Legs 1 + Abs": [{"name": "Barbell back squat", "sets": 3, "reps": "6–8", "rest": "2–3 min", "notes": "Use comfortable depth and consistent technique."}, {"name": "Seated leg curl", "sets": 3, "reps": "10–15", "rest": "60–90 sec", "notes": "Control the lowering phase."}, {"name": "Leg extension", "sets": 3, "reps": "12–15", "rest": "60–90 sec", "notes": "Smooth movement; don't kick the weight up."}, {"name": "Seated calf raise", "sets": 3, "reps": "10–15", "rest": "60–90 sec", "notes": "Pause in stretched and contracted positions."}, {"name": "Hip abduction machine", "sets": 3, "reps": "12–20", "rest": "60 sec", "notes": "Train hip abductors/gluteus medius."}, {"name": "Cable crunch", "sets": 3, "reps": "10–15", "rest": "60–90 sec", "notes": "Use controlled trunk flexion, not just your arms."}, {"name": "Side plank", "sets": 3, "reps": "30–45 sec / side", "rest": "45–60 sec", "notes": "Keep hips and torso aligned."}], "Pull 2": [{"name": "Chest-supported row or barbell row", "sets": 3, "reps": "8–12", "rest": "2 min", "notes": "Choose chest-supported if lower back is fatigued."}, {"name": "Close/neutral-grip lat pulldown", "sets": 3, "reps": "8–12", "rest": "90–120 sec", "notes": "Drive elbows down; keep torso steady."}, {"name": "Single-arm cable lat pulldown", "sets": 3, "reps": "10–15 / side", "rest": "60–90 sec", "notes": "Bring elbow toward hip. Substitute straight-arm pulldown if preferred."}, {"name": "Face pulls", "sets": 3, "reps": "12–20", "rest": "60–90 sec", "notes": "Light, clean reps for rear delts and upper back — shoulder pulling movement"}, {"name": "Incline dumbbell curl", "sets": 3, "reps": "10–12", "rest": "60–90 sec", "notes": "Avoid shoulder discomfort at the bottom."}, {"name": "Hammer curls", "sets": 3, "reps": "10–15", "rest": "60–90 sec", "notes": "Avoid momentum; keep wrists neutral."}, {"name": "Back extensions (optional)", "sets": 3, "reps": "10–15", "rest": "60–90 sec", "notes": "Only if recovered; bodyweight initially and avoid spinal overextension."}], "Legs 2 + Abs": [{"name": "Leg press", "sets": 3, "reps": "8–12", "rest": "2 min", "notes": "Keep hips and lower back supported."}, {"name": "Romanian deadlift", "sets": 3, "reps": "8–10", "rest": "2 min", "notes": "Start light and learn the hip hinge. Skip/substitute if lower back is tired."}, {"name": "Seated or lying leg curl", "sets": 3, "reps": "10–15", "rest": "60–90 sec", "notes": "Choose the variation that feels comfortable."}, {"name": "Leg extension", "sets": 3, "reps": "12–15", "rest": "60–90 sec", "notes": "Keep the movement smooth."}, {"name": "Standing calf raise", "sets": 3, "reps": "10–15", "rest": "60–90 sec", "notes": "Control both stretch and contraction."}, {"name": "Hip adduction machine", "sets": 3, "reps": "12–20", "rest": "60 sec", "notes": "Targets inner thigh/adductors."}, {"name": "Hanging knee raise", "sets": 3, "reps": "10–15", "rest": "60 sec", "notes": "Curl pelvis upward; avoid swinging."}, {"name": "Pallof press", "sets": 3, "reps": "10–12 / side", "rest": "60 sec", "notes": "Resist rotation; keep torso steady."}], "Push 2": [{"name": "Incline barbell bench press", "sets": 3, "reps": "6–10", "rest": "2–3 min", "notes": "Upper-chest emphasis; stable setup."}, {"name": "Flat dumbbell bench press", "sets": 3, "reps": "8–12", "rest": "2 min", "notes": "Controlled range of motion."}, {"name": "Seated machine shoulder press", "sets": 3, "reps": "8–12", "rest": "2 min", "notes": "Shoulder pressing movement — overhead press for anterior/lateral delts"}, {"name": "Single-arm cable lateral raise", "sets": 3, "reps": "12–20", "rest": "60–90 sec", "notes": "Dumbbell lateral raise is also fine — shoulder lateral raise for lateral delts"}, {"name": "Rope triceps pushdown", "sets": 3, "reps": "10–15", "rest": "60–90 sec", "notes": "Controlled lockout."}, {"name": "Single-arm overhead cable triceps extension", "sets": 3, "reps": "10–15 / arm", "rest": "60–90 sec", "notes": "Controlled reps; no need to chase load."}]}, "schedule": [{"date": "2026-11-02", "day": "Monday", "workout": "Pull 1"}, {"date": "2026-11-03", "day": "Tuesday", "workout": "Legs 1 + Abs"}, {"date": "2026-11-04", "day": "Wednesday", "workout": "Push 1"}, {"date": "2026-11-05", "day": "Thursday", "workout": "Pull 2"}, {"date": "2026-11-06", "day": "Friday", "workout": "Legs 2 + Abs"}, {"date": "2026-11-07", "day": "Saturday", "workout": "Push 2"}, {"date": "2026-11-08", "day": "Sunday", "workout": "Rest"}, {"date": "2026-11-09", "day": "Monday", "workout": "Pull 1"}, {"date": "2026-11-10", "day": "Tuesday", "workout": "Legs 1 + Abs"}, {"date": "2026-11-11", "day": "Wednesday", "workout": "Push 1"}, {"date": "2026-11-12", "day": "Thursday", "workout": "Pull 2"}, {"date": "2026-11-13", "day": "Friday", "workout": "Legs 2 + Abs"}, {"date": "2026-11-14", "day": "Saturday", "workout": "Push 2"}, {"date": "2026-11-15", "day": "Sunday", "workout": "Rest"}, {"date": "2026-11-16", "day": "Monday", "workout": "Pull 1"}, {"date": "2026-11-17", "day": "Tuesday", "workout": "Legs 1 + Abs"}, {"date": "2026-11-18", "day": "Wednesday", "workout": "Push 1"}, {"date": "2026-11-19", "day": "Thursday", "workout": "Pull 2"}, {"date": "2026-11-20", "day": "Friday", "workout": "Legs 2 + Abs"}, {"date": "2026-11-21", "day": "Saturday", "workout": "Push 2"}, {"date": "2026-11-22", "day": "Sunday", "workout": "Rest"}, {"date": "2026-11-23", "day": "Monday", "workout": "Pull 1"}, {"date": "2026-11-24", "day": "Tuesday", "workout": "Legs 1 + Abs"}, {"date": "2026-11-25", "day": "Wednesday", "workout": "Push 1"}, {"date": "2026-11-26", "day": "Thursday", "workout": "Pull 2"}, {"date": "2026-11-27", "day": "Friday", "workout": "Legs 2 + Abs"}, {"date": "2026-11-28", "day": "Saturday", "workout": "Push 2"}, {"date": "2026-11-29", "day": "Sunday", "workout": "Rest"}, {"date": "2026-11-30", "day": "Monday", "workout": "Pull 1"}, {"date": "2026-12-01", "day": "Tuesday", "workout": "Legs 1 + Abs"}, {"date": "2026-12-02", "day": "Wednesday", "workout": "Push 1"}, {"date": "2026-12-03", "day": "Thursday", "workout": "Pull 2"}, {"date": "2026-12-04", "day": "Friday", "workout": "Legs 2 + Abs"}, {"date": "2026-12-05", "day": "Saturday", "workout": "Push 2"}, {"date": "2026-12-06", "day": "Sunday", "workout": "Rest"}, {"date": "2026-12-07", "day": "Monday", "workout": "Pull 1"}, {"date": "2026-12-08", "day": "Tuesday", "workout": "Legs 1 + Abs"}, {"date": "2026-12-09", "day": "Wednesday", "workout": "Push 1"}, {"date": "2026-12-10", "day": "Thursday", "workout": "Pull 2"}, {"date": "2026-12-11", "day": "Friday", "workout": "Legs 2 + Abs"}, {"date": "2026-12-12", "day": "Saturday", "workout": "Push 2"}, {"date": "2026-12-13", "day": "Sunday", "workout": "Rest"}, {"date": "2026-12-14", "day": "Monday", "workout": "Pull 1"}, {"date": "2026-12-15", "day": "Tuesday", "workout": "Legs 1 + Abs"}, {"date": "2026-12-16", "day": "Wednesday", "workout": "Push 1"}, {"date": "2026-12-17", "day": "Thursday", "workout": "Pull 2"}, {"date": "2026-12-18", "day": "Friday", "workout": "Legs 2 + Abs"}, {"date": "2026-12-19", "day": "Saturday", "workout": "Push 2"}, {"date": "2026-12-20", "day": "Sunday", "workout": "Rest"}, {"date": "2026-12-21", "day": "Monday", "workout": "Pull 1"}, {"date": "2026-12-22", "day": "Tuesday", "workout": "Legs 1 + Abs"}, {"date": "2026-12-23", "day": "Wednesday", "workout": "Push 1"}, {"date": "2026-12-24", "day": "Thursday", "workout": "Pull 2"}, {"date": "2026-12-25", "day": "Friday", "workout": "Legs 2 + Abs"}, {"date": "2026-12-26", "day": "Saturday", "workout": "Push 2"}, {"date": "2026-12-27", "day": "Sunday", "workout": "Rest"}, {"date": "2026-12-28", "day": "Monday", "workout": "Pull 1"}, {"date": "2026-12-29", "day": "Tuesday", "workout": "Legs 1 + Abs"}, {"date": "2026-12-30", "day": "Wednesday", "workout": "Push 1"}, {"date": "2026-12-31", "day": "Thursday", "workout": "Pull 2"}]};
+const START = "2026-10-29", END = "2026-12-31";
+const STORE_KEY = "mohit-lifts-workout-tracker-v1";
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+let selectedDate = "2026-10-29";
+let state = loadState();
+function blankState(){return {logs:{},notes:{}}}
+function loadState(){try{return Object.assign(blankState(),JSON.parse(localStorage.getItem(STORE_KEY)||"{}"))}catch(e){return blankState()}}
+function saveState(){try{localStorage.setItem(STORE_KEY,JSON.stringify(state));renderStats();renderRecent();renderProgressSummaryOnly();}catch(e){toast("Could not save locally. Export a backup and check browser storage.");}}
+function toast(msg){const t=$("#toast");t.textContent=msg;t.classList.add("show");clearTimeout(toast.timer);toast.timer=setTimeout(()=>t.classList.remove("show"),2100)}
+function parseDate(s){const [y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d,12)}
+function iso(d){return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`}
+function fmt(s,opts={weekday:"long",month:"short",day:"numeric",year:"numeric"}){return parseDate(s).toLocaleDateString("en-IN",opts)}
+function scheduleFor(s){return APP_DATA.schedule.find(x=>x.date===s)}
+function planFor(s){const x=scheduleFor(s);return x?x.workout:"Rest"}
+function dateAllowed(s){return s>=START&&s<=END}
+function logFor(date,idx){const key=String(idx);return (((state.logs||{})[date]||{}).exercises||{})[key]||{}}
+function ensureExercise(date,idx){state.logs[date] ||= {exercises:{}};state.logs[date].exercises ||= {};state.logs[date].exercises[String(idx)] ||= {sets:[]};return state.logs[date].exercises[String(idx)]}
+function exerciseDone(date,idx){return !!logFor(date,idx).done}
+function setField(date,idx,field,value){const ex=ensureExercise(date,idx);ex[field]=value;saveState()}
+function setSetField(date,idx,setIdx,field,value){const ex=ensureExercise(date,idx);ex.sets ||= [];while(ex.sets.length<=setIdx)ex.sets.push({reps:"",weight:"",rpe:""});ex.sets[setIdx][field]=value;saveState()}
+function workoutExercises(date){const key=planFor(date);return APP_DATA.plan[key]||[]}
+function exerciseId(date,idx){return `${date}::${idx}`}
+function completion(date){const ex=workoutExercises(date);if(!ex.length)return 0;return ex.filter((_,i)=>exerciseDone(date,i)).length/ex.length}
+function renderWorkout(){
+ const day=scheduleFor(selectedDate);$("#selectedDate").value=selectedDate;$("#homeWorkoutHeading").textContent=day?`${day.day}, ${fmt(selectedDate,{month:"short",day:"numeric"})}`:"Outside plan";
+ $("#dayNotes").value=(state.notes||{})[selectedDate]||"";
+ const key=planFor(selectedDate), exs=workoutExercises(selectedDate), mount=$("#workoutMount");
+ if(key==="Rest"){mount.innerHTML=`<div class="empty"><div style="font-size:30px;margin-bottom:8px">↟</div><strong>Rest & recover</strong><p>Easy walking if you feel well, regular meals, hydration and sleep. No workout scheduled.</p><button class="btn primary" id="browseWorkout">Browse another date</button></div>`;$("#browseWorkout").onclick=()=>showView("calendarView");return}
+ const done=exs.filter((_,i)=>exerciseDone(selectedDate,i)).length;
+ mount.innerHTML=`<div class="workout-title"><div><h2>${key}</h2><div class="tiny muted">${fmt(selectedDate)} · ${exs.length} exercises</div></div><span class="pill">${Math.round(completion(selectedDate)*100)}% done</span></div><div class="progress-track"><div class="progress-fill" style="width:${completion(selectedDate)*100}%"></div></div><div class="tiny muted">${done} of ${exs.length} exercises completed · Working sets only; warm-ups are extra.</div>`+
+ exs.map((ex,i)=>{const log=logFor(selectedDate,i);const sets=Array.from({length:ex.sets},(_,si)=>(log.sets||[])[si]||{});return `<article class="exercise ${log.done?"done":""}" data-ex="${i}">
+ <div class="exercise-top"><input class="check" type="checkbox" aria-label="Mark ${ex.name} complete" data-done="${i}" ${log.done?"checked":""}><div class="exercise-main"><div class="exercise-name">${i+1}. ${ex.name}</div><div class="prescription">${ex.sets} sets × ${ex.reps} · Rest ${ex.rest}</div></div><button class="btn small" data-copy="${i}">Copy last</button></div>
+ <div class="exercise-notes">${ex.notes}</div>
+ <div class="set-logs"><div class="set-logs-head"><strong class="tiny">Actual performance</strong><span class="tiny muted">Weight in kg</span></div>
+ <div class="set-row" style="color:var(--muted);font-size:10px;font-weight:700"><span>SET</span><span>REPS</span><span>WEIGHT (kg)</span><span>RPE / note</span></div>
+ ${sets.map((st,si)=>`<div class="set-row"><span class="setno">${si+1}</span><input inputmode="decimal" aria-label="${ex.name} set ${si+1} reps" placeholder="${ex.reps}" data-set="${i}" data-si="${si}" data-field="reps" value="${esc(st.reps||"")}"><input inputmode="decimal" aria-label="${ex.name} set ${si+1} weight" placeholder="kg" data-set="${i}" data-si="${si}" data-field="weight" value="${esc(st.weight||"")}"><input aria-label="${ex.name} set ${si+1} RPE or note" placeholder="e.g. 8" data-set="${i}" data-si="${si}" data-field="rpe" value="${esc(st.rpe||"")}"></div>`).join("")}
+ </div></article>`}).join("")+
+ `<div style="display:flex;gap:8px;margin-top:12px"><button class="btn primary" id="completeAll" style="flex:1">Mark all complete</button><button class="btn" id="clearDay">Clear day logs</button></div>`;
+ mount.querySelectorAll("[data-done]").forEach(el=>el.addEventListener("change",()=>{setField(selectedDate,Number(el.dataset.done),"done",el.checked);renderWorkout();renderStats();renderCalendar()}));
+ mount.querySelectorAll("[data-set]").forEach(el=>el.addEventListener("change",()=>{setSetField(selectedDate,Number(el.dataset.set),Number(el.dataset.si),el.dataset.field,el.value.trim());}));
+ mount.querySelectorAll("[data-copy]").forEach(el=>el.addEventListener("click",()=>copyLast(Number(el.dataset.copy))));
+ $("#completeAll").onclick=()=>{exs.forEach((_,i)=>setField(selectedDate,i,"done",true));renderWorkout();renderStats();renderCalendar();toast("All exercises marked complete")};
+ $("#clearDay").onclick=()=>{if(confirm("Clear all exercise logs and completion checks for this date?")){if(state.logs)delete state.logs[selectedDate];saveState();renderWorkout();renderCalendar();toast("Day logs cleared")}};
+}
+function esc(v){return String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function copyLast(idx){const key=planFor(selectedDate),name=APP_DATA.plan[key][idx].name;const prev=APP_DATA.schedule.filter(x=>x.date<selectedDate&&x.workout===key).reverse();let found=null;for(const day of prev){const exs=workoutExercises(day.date);const j=exs.findIndex(x=>x.name===name);if(j>=0){found=logFor(day.date,j);if(found.sets?.some(s=>s.weight||s.reps))break}}if(!found||!found.sets?.length){toast("No previous logged sets for this exercise");return}const ex=ensureExercise(selectedDate,idx);ex.sets=JSON.parse(JSON.stringify(found.sets));saveState();renderWorkout();toast("Copied previous logged sets")}
+function renderStats(){const dates=Object.keys(state.logs||{});const sessions=dates.filter(d=>Object.values((state.logs[d]||{}).exercises||{}).some(x=>x.done)).length;let checked=0,sets=0;dates.forEach(d=>Object.values((state.logs[d]||{}).exercises||{}).forEach(x=>{if(x.done)checked++;(x.sets||[]).forEach(s=>{if(s.reps!==""||s.weight!=="")sets++})}));$("#statSessions").textContent=sessions;$("#statExercises").textContent=checked;$("#statLogs").textContent=sets}
+function renderRecent(){const mount=$("#recentActivity");const days=Object.keys(state.logs||{}).filter(d=>Object.keys(state.logs[d].exercises||{}).length).sort().reverse().slice(0,5);if(!days.length){mount.innerHTML='<div class="empty">Your logged workouts will appear here.</div>';return}mount.innerHTML=days.map(d=>{const count=Object.values(state.logs[d].exercises||{}).filter(x=>x.done).length;return `<div class="record"><div><strong>${fmt(d,{month:"short",day:"numeric"})}</strong><div class="tiny muted">${planFor(d)}</div></div><div style="text-align:right"><strong>${count} exercises</strong><div class="tiny muted">${count?Math.round(completion(d)*100)+"% checked":"In progress"}</div></div></div>`}).join("")}
+function renderCalendar(){const month=$("#monthFilter").value||"2026-10",filter=$("#typeFilter").value||"all";const days=APP_DATA.schedule.filter(x=>x.date.startsWith(month)&&(filter==="all"||x.workout===filter));$("#calendarList").innerHTML=days.map(x=>{const selected=x.date===selectedDate,done=completion(x.date),logCount=Object.values(((state.logs||{})[x.date]||{}).exercises||{}).filter(e=>e.done).length;return `<button class="day-item ${selected?"selected":""}" data-date="${x.date}"><div class="day-date"><strong>${parseDate(x.date).getDate()}</strong><span>${parseDate(x.date).toLocaleDateString("en-IN",{weekday:"short"})}</span></div><div class="day-info"><strong>${x.workout}</strong><span>${fmt(x.date,{month:"short",day:"numeric",year:"numeric"})}</span></div><div class="day-status">${x.workout==="Rest"?"REST":(logCount?`${Math.round(done*100)}%`:"Open")}</div></button>`}).join("")||'<div class="empty">No dates match this filter.</div>';$("#calendarList").querySelectorAll("[data-date]").forEach(b=>b.onclick=()=>{selectedDate=b.dataset.date;showView("homeView");renderWorkout();renderCalendar();window.scrollTo({top:0,behavior:"smooth"})})}
+function renderProgressOptions(){const names=[...new Set(Object.values(APP_DATA.plan).flat().map(x=>x.name))].sort();$("#exerciseSelect").innerHTML=names.map(n=>`<option>${esc(n)}</option>`).join("");drawProgress()}
+function collectSeries(name){const points=[];for(const d of Object.keys(state.logs||{}).sort()){const key=planFor(d),exs=APP_DATA.plan[key]||[];const i=exs.findIndex(x=>x.name===name);if(i<0)continue;const log=logFor(d,i);const weights=(log.sets||[]).map(s=>parseFloat(s.weight)).filter(Number.isFinite);if(weights.length)points.push({date:d,weight:Math.max(...weights)})}return points}
+function drawProgress(){const name=$("#exerciseSelect").value;const pts=collectSeries(name);const canvas=$("#progressChart"),ctx=canvas.getContext("2d");const rect=canvas.getBoundingClientRect(),scale=window.devicePixelRatio||1;canvas.width=Math.max(1,rect.width*scale);canvas.height=Math.max(1,rect.height*scale);ctx.scale(scale,scale);const w=rect.width,h=rect.height;ctx.clearRect(0,0,w,h);const pad={l:38,r:12,t:18,b:32};const cw=w-pad.l-pad.r,ch=h-pad.t-pad.b;ctx.font="11px -apple-system, sans-serif";ctx.fillStyle="#66716c";ctx.strokeStyle="#e5e9e5";ctx.lineWidth=1;
+if(!pts.length){ctx.textAlign="center";ctx.fillText("Log exercise weights to see progress",w/2,h/2);$("#progressSummary").innerHTML='<div class="empty">No weights logged for this exercise yet.</div>';return}
+let min=Math.min(...pts.map(p=>p.weight)),max=Math.max(...pts.map(p=>p.weight));if(min===max){min=Math.max(0,min-2);max=max+2}else{min=Math.max(0,min-(max-min)*.15);max=max+(max-min)*.15}
+for(let i=0;i<=4;i++){let y=pad.t+ch*i/4;ctx.beginPath();ctx.moveTo(pad.l,y);ctx.lineTo(w-pad.r,y);ctx.stroke();ctx.textAlign="right";ctx.fillText((max-(max-min)*i/4).toFixed(1),pad.l-7,y+4)}
+const x=i=>pts.length===1?pad.l+cw/2:pad.l+cw*i/(pts.length-1),y=v=>pad.t+ch-(v-min)/(max-min)*ch;
+ctx.strokeStyle="#285d4e";ctx.lineWidth=2.5;ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(x(i),y(p.weight)):ctx.moveTo(x(i),y(p.weight)));ctx.stroke();
+pts.forEach((p,i)=>{ctx.fillStyle="#285d4e";ctx.beginPath();ctx.arc(x(i),y(p.weight),4,0,Math.PI*2);ctx.fill()});
+ctx.fillStyle="#66716c";ctx.textAlign="center";const labels=[pts[0],pts[Math.floor((pts.length-1)/2)],pts[pts.length-1]].filter((p,i,a)=>a.findIndex(q=>q.date===p.date)===i);labels.forEach(p=>{const i=pts.indexOf(p);ctx.fillText(parseDate(p.date).toLocaleDateString("en-IN",{day:"numeric",month:"short"}),x(i),h-8)});
+const best=Math.max(...pts.map(p=>p.weight)),latest=pts[pts.length-1];$("#progressSummary").innerHTML=`<div class="record"><span>Latest logged top weight</span><strong>${latest.weight} kg · ${fmt(latest.date,{month:"short",day:"numeric"})}</strong></div><div class="record"><span>Best logged weight</span><strong>${best} kg</strong></div><div class="record"><span>Logged sessions for this exercise</span><strong>${pts.length}</strong></div>`;
+}
+function renderProgressSummaryOnly(){if(!$("#progressView").classList.contains("hidden"))drawProgress();renderRecords()}
+function renderRecords(){const all=[];for(const name of [...new Set(Object.values(APP_DATA.plan).flat().map(x=>x.name))]){const pts=collectSeries(name);if(pts.length)all.push({name,best:Math.max(...pts.map(p=>p.weight)),latest:pts[pts.length-1].weight,date:pts[pts.length-1].date,n:pts.length})}all.sort((a,b)=>b.best-a.best);$("#recordsMount").innerHTML=all.length?all.map(r=>`<div class="record"><div><strong>${esc(r.name)}</strong><div class="tiny muted">Latest ${r.latest} kg · ${fmt(r.date,{month:"short",day:"numeric"})}</div></div><div style="text-align:right"><strong>${r.best} kg</strong><div class="tiny muted">Best · ${r.n} logged days</div></div></div>`).join(""):'<div class="empty">Your records will appear after you log weights.</div>'}
+function showView(id){$$("main section").forEach(s=>s.classList.toggle("hidden",s.id!==id));$$(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.view===id));if(id==="calendarView")renderCalendar();if(id==="progressView"){renderProgressOptions();renderRecords()}window.scrollTo({top:0,behavior:"smooth"})}
+function setDate(s){if(s<START)s=START;if(s>END)s=END;selectedDate=s;renderWorkout();renderCalendar();renderStats()}
+let backupDirectoryHandle=null;
+async function chooseBackupFolder(){
+  if(!window.showDirectoryPicker){
+    toast("Folder picking is not supported in this browser. On iPhone, use Save to Files and choose your monthly folder.");
+    $("#backupFolderStatus").textContent="iPhone Safari does not currently provide folder access to this tracker. When saving a backup, choose Files → Mohit Lifts Backups → the relevant month folder.";
+    return;
+  }
+  try{backupDirectoryHandle=await window.showDirectoryPicker({mode:"readwrite"});$("#backupFolderStatus").textContent="Selected folder: "+(backupDirectoryHandle.name||"Backup folder")+". Backups will be organised into monthly subfolders.";toast("Backup folder selected")}
+  catch(e){if(e.name!=="AbortError")toast("Could not access that folder")}
+}
+async function exportJSON(){
+  const now=new Date(),month=now.toLocaleDateString("en-US",{month:"short",year:"numeric"}).replace(" ","-"),stamp=now.toISOString().replace(/[:.]/g,"-");
+  const payload={app:"Mohit Lifts",version:1,exportedAt:now.toISOString(),data:APP_DATA,state};
+  const filename=`mohit-lifts-backup-${stamp}.json`,blob=new Blob([JSON.stringify(payload,null,2)],{type:"application/json"});
+  if(backupDirectoryHandle){
+    try{const permission=await backupDirectoryHandle.requestPermission({mode:"readwrite"});if(permission!=="granted")throw Error("Folder permission not granted");const monthFolder=await backupDirectoryHandle.getDirectoryHandle(month,{create:true});const fileHandle=await monthFolder.getFileHandle(filename,{create:true});const writable=await fileHandle.createWritable();await writable.write(blob);await writable.close();toast(`Backup saved in ${month}/${filename}`);return}
+    catch(e){toast("Folder save failed. Downloading backup instead.")}
+  }
+  downloadBlob(blob,filename);toast("Backup downloaded. Save it in your monthly folder in Files.")
+}
+function exportCSV(){const rows=[["date","day","workout","exercise","completed","set","reps","weight_kg","rpe_or_note","prescribed_sets","prescribed_reps"]];for(const day of APP_DATA.schedule){const exs=workoutExercises(day.date);exs.forEach((ex,i)=>{const log=logFor(day.date,i);const sets=log.sets||[];if(!sets.length)rows.push([day.date,day.day,day.workout,ex.name,!!log.done,"","","","",""+ex.sets,ex.reps]);else sets.forEach((s,si)=>rows.push([day.date,day.day,day.workout,ex.name,!!log.done,si+1,s.reps||"",s.weight||"",s.rpe||"",ex.sets,ex.reps]))})}const csv=rows.map(row=>row.map(v=>`"${String(v??"").replace(/"/g,'""')}"`).join(",")).join("\r\n");downloadBlob(new Blob([csv],{type:"text/csv;charset=utf-8"}),`mohit-lifts-log-${iso(new Date())}.csv`);toast("CSV exported")}
+function downloadBlob(blob,name){const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+function importJSON(file){const reader=new FileReader();reader.onload=()=>{try{const payload=JSON.parse(reader.result);const incoming=payload.state||payload;if(!incoming.logs||typeof incoming.logs!=="object")throw Error("Invalid backup");if(!confirm("Import this backup and replace the logs currently stored in this browser?"))return;state=Object.assign(blankState(),incoming);saveState();renderWorkout();renderCalendar();renderStats();renderRecent();renderRecords();toast("Backup imported")}catch(e){alert("That file doesn't look like a valid Mohit Lifts backup.")}};reader.readAsText(file)}
+$("#todayBtn").onclick=()=>{const now=iso(new Date());setDate(dateAllowed(now)?now:START);showView("homeView")};
+$("#openCalendarBtn").onclick=()=>showView("calendarView");
+$("#prevDay").onclick=()=>{const d=parseDate(selectedDate);d.setDate(d.getDate()-1);setDate(iso(d))};
+$("#nextDay").onclick=()=>{const d=parseDate(selectedDate);d.setDate(d.getDate()+1);setDate(iso(d))};
+$("#selectedDate").min=START;$("#selectedDate").max=END;$("#selectedDate").onchange=e=>setDate(e.target.value);
+$("#dayNotes").onchange=e=>{state.notes[selectedDate]=e.target.value;saveState();toast("Notes saved")};
+$("#monthFilter").onchange=renderCalendar;$("#typeFilter").onchange=renderCalendar;$("#exerciseSelect").onchange=drawProgress;
+$("#exportBtn").onclick=exportJSON;$("#exportBtn2").onclick=exportJSON;$("#chooseFolderBtn").onclick=chooseBackupFolder;$("#csvBtn").onclick=exportCSV;
+$("#importFile").onchange=e=>{if(e.target.files[0])importJSON(e.target.files[0]);e.target.value=""};
+$("#clearBtn").onclick=()=>{if(confirm("Delete ALL locally stored workout logs and notes? Export a backup first. This cannot be undone.")){state=blankState();saveState();renderWorkout();renderCalendar();renderStats();renderRecent();renderRecords();toast("Local logs deleted")}};
+$$(".nav button").forEach(b=>b.onclick=()=>showView(b.dataset.view));
+window.addEventListener("resize",()=>{if(!$("#progressView").classList.contains("hidden"))drawProgress()});
+function init(){const now=iso(new Date());selectedDate=dateAllowed(now)?now:START;$("#selectedDate").value=selectedDate;renderWorkout();renderStats();renderRecent();renderCalendar();renderRecords();if(selectedDate!==START&&now>END)$("#todayBtn").textContent="Plan complete"}
+init();
+</script>
+</body>
+</html>
